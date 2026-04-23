@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manjam Boukhadra Café | Premium Community</title>
+    <meta name="description" content="Manjam Boukhadra Café - The ultimate hub for news, entertainment, and live streaming. Play chess, billiards and connect with friends.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Demo Admin Toggle -->
+        <div style="position: fixed; bottom: 20px; left: 20px; z-index: 9999;">
+            <button class="btn btn-glass" id="demoAdminToggle">
+                <i data-lucide="shield"></i> Toggle Admin Mode
+            </button>
+        </div>
+
+        <!-- Navigation / Header -->
+        <header class="app-container">
+            <div class="profile-hero">
+                <div class="cover-photo" id="coverPhotoContainer">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=2078&auto=format&fit=crop" alt="Cover" id="coverImg">
+                    <button class="btn btn-glass cover-edit-btn admin-only" id="editCoverBtn">
+                        <i data-lucide="camera"></i> Edit Cover
+                    </button>
+                </div>
+                
+                <div class="profile-info">
+                    <div class="profile-photo" id="profilePhotoContainer">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop" alt="Admin" id="adminPhoto">
+                        <button class="btn btn-glass cover-edit-btn admin-only" style="bottom: 5px; right: 5px; padding: 5px;" id="editProfileBtn">
+                            <i data-lucide="camera" style="width: 14px;"></i>
+                        </button>
+                    </div>
+                    <div class="profile-name-container">
+                        <h1 class="profile-name" id="cafeName">Manjam Boukhadra Café <span class="admin-badge">Admin</span></h1>
+                        <p class="text-muted">Welcome to the community</p>
+                    </div>
+                    <div style="margin-left: auto; display: flex; gap: 10px; padding-bottom: 10px;">
+                        <button class="btn btn-primary" id="inviteFriendsBtn">
+                            <i data-lucide="user-plus"></i> Invite Friends
+                        </button>
+                        <button class="btn btn-glass admin-only" id="manageRequestsBtn">
+                            <i data-lucide="shield-check"></i> Requests <span id="requestCount" style="background: red; border-radius: 50%; padding: 0 5px; font-size: 10px;">2</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-container">
+            <div class="feed-grid">
+                <section>
+                    <div class="glass post-creator" id="postCreator">
+                        <textarea class="post-input" placeholder="What's on your mind? (Admin & Permitted members only)"></textarea>
+                        <div class="post-actions">
+                            <div style="display: flex; gap: 15px;">
+                                <button class="btn-glass btn" style="padding: 5px 10px;"><i data-lucide="image"></i> Photo</button>
+                                <button class="btn-glass btn" style="padding: 5px 10px;"><i data-lucide="video"></i> Video</button>
+                                <button class="btn-glass btn" style="padding: 5px 10px;"><i data-lucide="file-text"></i> Document</button>
+                            </div>
+                            <button class="btn btn-primary" id="publishPostBtn">Post</button>
+                        </div>
+                    </div>
+                    <div id="newsFeed"></div>
+                </section>
+
+                <aside>
+                    <h3 style="margin-bottom: 20px;">Entertainment Hub</h3>
+                    <div class="entertainment-rooms">
+                        <div class="glass game-room" id="billiardsRoom">
+                            <div class="game-icon">🎱</div>
+                            <h4>Billiards Room</h4>
+                            <p class="text-muted">Join match or watch</p>
+                        </div>
+                        <div class="glass game-room" id="chessRoom">
+                            <div class="game-icon">♟️</div>
+                            <h4>Chess Room</h4>
+                            <p class="text-muted">Challenge members</p>
+                        </div>
+                    </div>
+
+                    <div class="glass live-section" style="margin-top: 20px; grid-column: auto;">
+                        <h3>Live Streaming</h3>
+                        <p class="text-muted" style="margin-bottom: 15px;">Join the group talk</p>
+                        <div class="video-feed" style="height: 200px; margin-bottom: 15px;">
+                            <i data-lucide="video-off" style="width: 48px; height: 48px; opacity: 0.2;"></i>
+                            <div style="position: absolute; bottom: 10px; left: 10px;" id="liveStatus">
+                                <span style="background: rgba(255,0,0,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; border: 1px solid red; display: flex; align-items: center;">
+                                    <span class="live-status-pulse"></span> OFFLINE
+                                </span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-full" style="width: 100%; justify-content: center;" id="joinLiveBtn">
+                            <i data-lucide="radio"></i> Join Live Stream
+                        </button>
+                    </div>
+                </aside>
+            </div>
+
+            <div id="liveStreamInterface" style="display: none; margin-top: 40px;">
+                <div class="glass live-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 class="title-gradient">Live Lounge & Group Chat</h2>
+                        <button class="btn btn-glass" id="leaveLiveBtn">Leave</button>
+                    </div>
+                    <div class="live-container">
+                        <div class="video-feed">
+                            <video id="localVideo" autoplay muted playsinline style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;"></video>
+                            <div style="position: absolute; top: 20px; right: 20px; display: flex; gap: 10px;">
+                                <button class="btn btn-glass" id="toggleMic"><i data-lucide="mic"></i></button>
+                                <button class="btn btn-glass" id="toggleCam"><i data-lucide="camera"></i></button>
+                            </div>
+                        </div>
+                        <div class="chat-box">
+                            <div class="chat-messages" id="groupChatMessages">
+                                <div class="message"><strong>Admin:</strong> Welcome to the live lounge!</div>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" class="post-input" style="margin-bottom: 0;" placeholder="Say something..." id="chatInput">
+                                <button class="btn btn-primary" id="sendChatBtn"><i data-lucide="send"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="editNameModal">
+        <div class="glass modal-content">
+            <h2 style="margin-bottom: 20px;">Edit Café Name</h2>
+            <input type="text" id="newNameInput" class="post-input" placeholder="Enter new name...">
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button class="btn btn-glass" id="closeModal">Cancel</button>
+                <button class="btn btn-primary" id="saveNameBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="gameRoomModal">
+        <div class="glass modal-content" style="max-width: 900px; height: 80vh; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 id="gameRoomTitle">Billiards Match</h2>
+                <button class="btn btn-glass" id="closeGameRoom">Exit Room</button>
+            </div>
+            <div style="flex-grow: 1; display: grid; grid-template-columns: 1fr 250px; gap: 20px;">
+                <div id="gameContainer" style="background: #004d00; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    <canvas id="billiardsCanvas" width="600" height="300" style="display: none; max-width: 100%; height: auto;"></canvas>
+                    <div id="chessBoard" style="display: none; width: 400px; height: 400px; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); border: 4px solid #333;"></div>
+                </div>
+                <div class="chat-box" style="height: 100%;">
+                    <div class="chat-messages" id="gameChatMessages">
+                        <div class="message"><em>System: You are now watching.</em></div>
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="text" class="post-input" style="padding: 8px; font-size: 14px;" placeholder="Comment..." id="gameChatInput">
+                        <button class="btn btn-primary" style="padding: 8px;" id="sendGameChatBtn"><i data-lucide="send" style="width: 16px;"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="privateChatModal">
+        <div class="glass modal-content" style="max-width: 400px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 id="privateChatUser">Chat with Member</h3>
+                <button class="btn btn-glass" style="padding: 5px;" id="closePrivateChat">×</button>
+            </div>
+            <div class="chat-messages" id="privateChatMessages" style="height: 250px; margin-bottom: 15px;"></div>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" class="post-input" style="margin-bottom: 0;" placeholder="Message..." id="privateChatInput">
+                <button class="btn btn-primary" id="sendPrivateChatBtn"><i data-lucide="send"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
